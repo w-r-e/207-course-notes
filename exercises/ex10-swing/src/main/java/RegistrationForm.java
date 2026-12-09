@@ -32,13 +32,17 @@ public class RegistrationForm {
    * @return the form's root panel
    */
   public static JPanel buildForm() {
-    JPanel panel = new JPanel(new FlowLayout());
-    panel.add(new JLabel("First name:"));
-    panel.add(new JTextField(12));
-    panel.add(new JLabel("Last name:"));
-    panel.add(new JTextField(12));
-    panel.add(new JButton("Submit"));
-    panel.add(new JButton("Cancel"));
+    JPanel panel = new JPanel(new java.awt.BorderLayout(8, 8));
+    JPanel fields = new JPanel(new java.awt.GridLayout(2, 2, 6, 6));
+    fields.add(new JLabel("First name:"));
+    fields.add(new JTextField(12));
+    fields.add(new JLabel("Last name:"));
+    fields.add(new JTextField(12));
+    JPanel buttons = new JPanel(new FlowLayout(FlowLayout.CENTER));
+    buttons.add(new JButton("Submit"));
+    buttons.add(new JButton("Cancel"));
+    panel.add(fields, java.awt.BorderLayout.CENTER);
+    panel.add(buttons, java.awt.BorderLayout.SOUTH);
     return panel;
   }
 
